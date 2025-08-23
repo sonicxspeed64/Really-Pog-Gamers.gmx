@@ -27,10 +27,14 @@
             <kind>1</kind>
             <string>/// Buffer
 
-alarm[0] = 60
+alarm[0] = 30
 global.step = 0
 global.quadstep = 0
 global.DEBUG = true
+
+fadecol = c_black
+fadealpha = 1
+fadedir = -1/60
 </string>
           </argument>
         </arguments>
@@ -84,6 +88,7 @@ instance_create(x,y,objCSS)
 if alarm[0] = -1
 {
 if keyboard_check(global.keyRight) + gamepad_button_check(global.conport,global.controlRight) - keyboard_check(global.keyLeft) - gamepad_button_check(global.conport,global.controlLeft) &gt; 0
+    or StX() &gt; 0.5
 {
 if global.Right = -1
 global.Right = 1
@@ -94,6 +99,7 @@ else
 global.Right = -1
 
 if keyboard_check(global.keyRight) + gamepad_button_check(global.conport,global.controlRight) - keyboard_check(global.keyLeft) - gamepad_button_check(global.conport,global.controlLeft) &lt; 0
+    or StX() &lt; -0.5
 {
 if global.Left = -1
 global.Left = 1
@@ -104,6 +110,7 @@ else
 global.Left = -1
 
 if keyboard_check(global.keyDown) + gamepad_button_check(global.conport,global.controlDown) - keyboard_check(global.keyUp) - gamepad_button_check(global.conport,global.controlUp) &gt; 0
+    or StY() &gt; 0.5
 {
 if global.Down = -1
 global.Down = 1
@@ -114,6 +121,7 @@ else
 global.Down = -1
 
 if keyboard_check(global.keyDown) + gamepad_button_check(global.conport,global.controlDown) - keyboard_check(global.keyUp) - gamepad_button_check(global.conport,global.controlUp) &lt; 0
+    or StY() &lt; -0.5
 {
 if global.Up = -1
 global.Up = 1
@@ -181,6 +189,21 @@ global.step ++
 if global.step % 4 = 0
 global.quadstep ++
 
+if fadedir != 0
+{
+fadealpha += fadedir
+if (fadedir &gt; 0 and fadealpha &gt;= 1)
+    or (fadedir &lt; 0 and fadealpha &lt;= 0)
+{
+if fadedir &gt; 0
+fadealpha = 1
+else if fadedir &lt; 0
+fadealpha = 0
+
+fadedir = 0
+}
+}
+
 ///Debug stuff
 
 if global.DEBUG
@@ -189,6 +212,23 @@ if keyboard_check(vk_control)
 {
 if keyboard_check_pressed(ord("R"))
 room_restart()
+}
+}
+
+///Controller reconfig
+
+if keyboard_check(vk_backspace)
+{
+for (var k = 0; k &lt; gamepad_get_device_count(); k++;)
+{
+if gamepad_button_check_pressed(k,gp_face1)
+{
+global.conport = k
+ini_open("TechnoSG.win")
+ini_write_real("Controls","Port",k)
+ini_close()
+break;
+}
 }
 }
 </string>
@@ -241,10 +281,41 @@ global.controlCancel = ini_read_real("Controls","ControlCancel",gp_face1)
 global.controlCharge = ini_read_real("Controls","ControlCharge",gp_face4)
 ini_close()
 
-global.conport = 0
+ini_open("TechnoSG.win")
+global.conport = ini_read_real("Controls","Port",0)
+ini_close()
+</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="73">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>///Rectangle
 
-fadecol = c_black
-fadealpha = 1
+if fadealpha &gt; 0
+{
+draw_set_color(fadecol)
+draw_set_alpha(fadealpha)
+draw_rectangle(view_xview[0],view_yview[0],view_xview[0]+view_wview[0],view_yview[0]+view_hview[0],false)
+draw_set_alpha(1)
+draw_set_color(c_white)
+}
 </string>
           </argument>
         </arguments>
