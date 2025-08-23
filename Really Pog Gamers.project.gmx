@@ -9,6 +9,7 @@
     <sprite>sprites\sprCSSHighlight</sprite>
     <sprite>sprites\sprCSSPortrait</sprite>
     <sprite>sprites\sprCSSPortraits</sprite>
+    <sprite>sprites\sprCSSPortraitsMini</sprite>
   </sprites>
   <backgrounds name="background"/>
   <paths name="paths"/>

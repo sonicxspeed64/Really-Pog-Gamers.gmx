@@ -76,7 +76,7 @@ slidetime --
 else
 menu = 1
 }
-else if menu = 1
+else if menu &gt;= 1 and menu &lt;= 4
 {
 var prevsel0 = highlight[0], prevsel1 = highlight[1];
 
@@ -104,6 +104,33 @@ else
 slidetime = 0
 
 currSel = highlight[0] + 1 + highlight[1] * 4
+
+if global.Confirm = 1
+{
+if menu = 1
+player1 = currSel
+else if menu = 2
+support1 = currSel
+else if menu = 3
+player2 = currSel
+else if menu = 4
+support2 = currSel
+
+slidetime = 0
+
+menu ++
+if (menu = 2 and player1 = support1) or (menu = 4 and player2 = support2)
+menu --
+}
+else if global.Cancel = 1
+{
+if menu &gt; 1
+menu --
+}
+}
+else if menu = 5
+{
+
 }
 </string>
           </argument>
@@ -148,7 +175,7 @@ var hcolour = c_white;
 if global.quadstep % 2 = 0
 {
 hcolour = c_red
-if selfor = 1
+if menu &gt; 2
 hcolour = c_gray;
 }
 
@@ -165,6 +192,39 @@ if menu = 1
 draw_set_alpha(slidetime/100)
 draw_sprite(sprCSSPortraits,currSel,-100+slidetime*1.75,300)
 draw_set_alpha(1)
+}
+else if menu &gt; 1
+{
+draw_sprite(sprCSSPortraits,player1,75,300)
+
+if menu = 2
+{
+draw_sprite(sprCSSPortraitsMini,currSel,150,256)
+}
+else if menu &gt; 2
+{
+draw_sprite(sprCSSPortraitsMini,support1,150,256)
+
+if menu = 3
+{
+draw_set_alpha(slidetime/100)
+draw_sprite(sprCSSPortraits,currSel,500-slidetime*1.75,300)
+draw_set_alpha(1)
+}
+else if menu &gt; 3
+{
+draw_sprite(sprCSSPortraits,player2,325,300)
+
+if menu = 4
+{
+draw_sprite(sprCSSPortraitsMini,currSel,250,256)
+}
+else //finished picking characters
+{
+draw_sprite(sprCSSPortraitsMini,support2,250,256)
+}
+}
+}
 }
 }
 </string>
