@@ -31,6 +31,20 @@ slidetime = 60
 menu = 0
 highlight[0] = 0
 highlight[1] = 0
+
+player1 = 0
+support1 = 0
+player2 = 0
+support2 = 0
+/*
+2 - amy
+3 - dewgong
+4 - hamtaro
+5 - kakashi
+7 - donkey kong
+*/
+selfor = 0 //0 red for p1, 1 grey for cpu
+currSel = 0
 </string>
           </argument>
         </arguments>
@@ -64,6 +78,8 @@ menu = 1
 }
 else if menu = 1
 {
+var prevsel0 = highlight[0], prevsel1 = highlight[1];
+
 if global.Right = 1 and global.Left &lt; 1
 highlight[0] ++
 else if global.Right &lt; 1 and global.Left = 1
@@ -78,6 +94,16 @@ if global.Down = 1 and global.Up &lt; 1
 highlight[1] = 1
 else if global.Down &lt; 1 and global.Up = 1
 highlight[1] = 0
+
+if prevsel0 = highlight[0] and prevsel1 = highlight[1]
+{
+if slidetime &lt; 100
+slidetime += 5
+}
+else
+slidetime = 0
+
+currSel = highlight[0] + 1 + highlight[1] * 4
 }
 </string>
           </argument>
@@ -120,7 +146,11 @@ else
 {
 var hcolour = c_white;
 if global.quadstep % 2 = 0
-hcolour = c_yellow;
+{
+hcolour = c_red
+if selfor = 1
+hcolour = c_gray;
+}
 
 draw_sprite_ext(sprCSSHighlight,0,77+highlight[0]*62,2+highlight[1]*62,1,1,0,hcolour,1)
 
@@ -130,6 +160,12 @@ draw_sprite(sprCSSPortrait,k+1,77+k*62,2)
 draw_sprite(sprCSSPortrait,k+5,77+k*62,64)
 }
 
+if menu = 1
+{
+draw_set_alpha(slidetime/100)
+draw_sprite(sprCSSPortraits,currSel,-100+slidetime*1.75,300)
+draw_set_alpha(1)
+}
 }
 </string>
           </argument>
