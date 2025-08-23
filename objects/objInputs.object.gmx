@@ -35,6 +35,9 @@ global.DEBUG = true
 fadecol = c_black
 fadealpha = 1
 fadedir = -1/60
+
+view_xview[0] = -120
+view_yview[0] = -30
 </string>
           </argument>
         </arguments>
@@ -312,10 +315,16 @@ if fadealpha &gt; 0
 {
 draw_set_color(fadecol)
 draw_set_alpha(fadealpha)
-draw_rectangle(view_xview[0],view_yview[0],view_xview[0]+view_wview[0],view_yview[0]+view_hview[0],false)
-draw_set_alpha(1)
-draw_set_color(c_white)
+draw_rectangle(view_xview[0],view_yview[0],view_xview[0]+640,view_yview[0]+360,false)
 }
+
+draw_set_alpha(1)
+draw_set_color(c_black)
+draw_rectangle(view_xview[0],view_yview[0],view_xview[0]+119,view_yview[0]+360,false)
+draw_rectangle(view_xview[0]+520,view_yview[0],view_xview[0]+640,view_yview[0]+360,false)
+draw_rectangle(view_xview[0],view_yview[0],view_xview[0]+640,view_yview[0]+29,false)
+draw_rectangle(view_xview[0],view_yview[0]+330,view_xview[0]+640,view_yview[0]+360,false)
+draw_set_color(c_white)
 </string>
           </argument>
         </arguments>
